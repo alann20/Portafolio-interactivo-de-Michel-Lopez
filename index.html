@@ -1,0 +1,942 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b1220">
+<meta name="description" content="Portafolio interactivo de Michel Alan López Lara: Enterprise Architecture, Cloud, Data & AI.">
+<title>Michel Alan López Lara | Enterprise &amp; AI Architect</title>
+<style>
+:root{
+  --bg:#f5f7fb;
+  --surface:#ffffff;
+  --ink:#111827;
+  --muted:#64748b;
+  --line:#e5eaf1;
+  --navy:#0b1220;
+  --navy2:#111e33;
+  --accent:#16b8a6;
+  --accent-dark:#0b9f91;
+  --accent2:#72e0d1;
+  --shadow:0 18px 55px rgba(15,23,42,.08);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:86px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+a{color:inherit;text-decoration:none}
+button,input{font:inherit}
+.wrap{width:min(1120px,calc(100% - 44px));margin:auto}
+
+/* Header & Role Switcher */
+header{position:sticky;top:0;z-index:30;background:rgba(11,18,32,.95);backdrop-filter:blur(14px);border-bottom:1px solid rgba(255,255,255,.08);color:white}
+.nav{min-height:72px;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:10px 0}
+.brand{font-weight:750;letter-spacing:.02em;white-space:nowrap}
+.brand span{color:var(--accent2)}
+nav{display:flex;align-items:center;gap:20px;font-size:13px;color:#cbd5e1}
+nav a:hover{color:var(--accent2)}
+.nav-cta{border:1px solid rgba(114,224,209,.55);padding:8px 13px;border-radius:7px;color:white}
+.menu{display:none;background:none;border:0;color:white;font-size:24px;cursor:pointer}
+
+.role-switcher{display:inline-flex;align-items:center;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:9px;padding:3px;gap:3px}
+.role-btn{background:transparent;border:0;color:#cbd5e1;font-size:12px;font-weight:700;padding:6px 11px;border-radius:6px;cursor:pointer;transition:.2s;white-space:nowrap}
+.role-btn:hover{color:white}
+.role-btn.active{background:var(--accent);color:#06201e}
+.role-badge{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:750;letter-spacing:.08em;text-transform:uppercase;color:var(--accent2);background:rgba(22,184,166,.12);border:1px solid rgba(114,224,209,.3);padding:5px 10px;border-radius:999px;margin-bottom:14px}
+
+/* Hero */
+.hero{background:radial-gradient(ellipse at 78% 15%,rgba(22,184,166,.18),transparent 35%),linear-gradient(125deg,#0b1220,#101e34 70%,#102c3c);color:white;padding:68px 0 84px;overflow:hidden;position:relative}
+.hero-grid{display:grid;grid-template-columns:1.45fr .75fr;gap:60px;align-items:center}
+.eyebrow{color:var(--accent2);font-size:12px;letter-spacing:.19em;text-transform:uppercase;font-weight:750}
+.hero h1{font-size:clamp(38px,5.6vw,66px);line-height:1.05;letter-spacing:-.055em;margin:14px 0 20px;max-width:760px}
+.hero h1 em{font-style:normal;color:var(--accent2)}
+.hero p{font-size:17px;color:#c3cfdd;max-width:670px;margin:0 0 28px}
+.actions{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:12px 18px;border-radius:8px;font-weight:700;font-size:14px;transition:.2s;border:1px solid transparent;cursor:pointer}
+.btn:hover{transform:translateY(-2px)}
+.primary{background:var(--accent);color:#06201e}
+.outline{border-color:#536477;color:white}
+.outline:hover{border-color:var(--accent2)}
+
+.profile-card{border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.055);border-radius:18px;padding:26px;box-shadow:0 25px 70px rgba(0,0,0,.2)}
+.monogram{width:66px;height:66px;border-radius:16px;background:linear-gradient(135deg,#16b8a6,#8ce8d9);display:grid;place-items:center;color:#06201e;font-size:23px;font-weight:850;letter-spacing:-.05em;margin-bottom:20px}
+.profile-card strong{display:block;font-size:19px}
+.profile-card small{color:#9fb0c3}
+.profile-card hr{border:0;border-top:1px solid rgba(255,255,255,.13);margin:18px 0}
+.statline{display:flex;justify-content:space-between;gap:12px;color:#c3cfdd;font-size:13px;margin:9px 0}
+.statline b{color:white;text-align:right}
+
+/* KPI Strip (High-level Executive vs Technical metrics) */
+.kpi-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:38px}
+.kpi-box{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:13px;padding:16px 18px}
+.kpi-val{font-size:24px;font-weight:800;color:var(--accent2);letter-spacing:-.03em;line-height:1.2}
+.kpi-lbl{font-size:12px;color:#cbd5e1;margin-top:4px}
+
+/* Sections */
+section{padding:84px 0}
+.section-head{max-width:740px;margin-bottom:34px}
+.kicker{font-size:11px;letter-spacing:.17em;text-transform:uppercase;color:var(--accent-dark);font-weight:800}
+.section-head h2{font-size:clamp(28px,4vw,40px);line-height:1.12;letter-spacing:-.04em;margin:10px 0 12px}
+.section-head p{color:var(--muted);margin:0}
+
+/* About & Accordions */
+.about-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:48px}
+.about-copy p{color:#475569;margin-top:0}
+.principles{display:grid;gap:11px}
+.accordion-item{background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden;box-shadow:0 5px 18px rgba(15,23,42,.025);transition:border-color .2s}
+.accordion-item.open{border-color:rgba(22,184,166,.55)}
+.accordion-trigger{width:100%;background:none;border:0;padding:16px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px;text-align:left;cursor:pointer;color:var(--ink)}
+.accordion-trigger b{display:block;font-size:14px}
+.accordion-trigger small{display:block;font-size:12.5px;color:var(--muted);margin-top:2px}
+.acc-icon{width:26px;height:26px;border-radius:7px;background:#eef6f5;color:var(--accent-dark);display:grid;place-items:center;font-weight:800;font-size:15px;flex-shrink:0;transition:transform .25s}
+.accordion-item.open .acc-icon{transform:rotate(45deg);background:var(--accent);color:#06201e}
+.accordion-panel{max-height:0;overflow:hidden;transition:max-height .32s ease;padding:0 18px;background:#fafcfd}
+.accordion-item.open .accordion-panel{max-height:260px;padding:0 18px 16px;border-top:1px solid var(--line)}
+.accordion-panel p{margin:12px 0 0;font-size:13px;color:#475569}
+.acc-metrics{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.acc-pill{font-size:11px;font-weight:700;background:#eaf8f6;color:#0b7a6f;padding:3px 8px;border-radius:5px}
+
+/* Expertise with Tabs & Dynamic Filters */
+.dark-section{background:#0e1929;color:white}
+.dark-section .section-head p{color:#a9b7c8}
+.filter-bar{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:24px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap}
+.tab-btn{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);color:#cbd5e1;padding:8px 14px;border-radius:8px;font-size:12.5px;font-weight:650;cursor:pointer;transition:.2s}
+.tab-btn:hover{border-color:var(--accent2);color:white}
+.tab-btn.active{background:var(--accent);border-color:var(--accent);color:#06201e}
+.search-input{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);color:white;padding:8px 14px;border-radius:8px;font-size:13px;min-width:230px;outline:none}
+.search-input::placeholder{color:#94a3b8}
+.search-input:focus{border-color:var(--accent2)}
+
+.expertise{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+.skill{padding:22px;border:1px solid rgba(255,255,255,.12);border-radius:13px;background:rgba(255,255,255,.035);display:flex;flex-direction:column;transition:.25s}
+.skill:hover{border-color:rgba(114,224,209,.45);transform:translateY(-2px)}
+.skill.hidden{display:none}
+.skill-top{display:flex;justify-content:space-between;align-items:center}
+.skill .symbol{font-size:20px;color:var(--accent2)}
+.skill-domain{font-size:10px;text-transform:uppercase;letter-spacing:.12em;color:#72e0d1;font-weight:750}
+.skill h3{font-size:16px;margin:12px 0 8px}
+.skill p{color:#a9b7c8;font-size:13px;margin:0}
+.tags{display:flex;gap:7px;flex-wrap:wrap;margin-top:13px}
+.tag{font-size:11px;border:1px solid rgba(114,224,209,.25);color:#b8e9e2;border-radius:5px;padding:4px 7px}
+.skill-expand{margin-top:14px;padding-top:12px;border-top:1px dashed rgba(255,255,255,.14);font-size:12px;color:#cbd5e1;display:none}
+.skill.expanded .skill-expand{display:block}
+.mini-toggle{margin-top:12px;align-self:flex-start;background:none;border:0;color:var(--accent2);font-size:12px;font-weight:700;padding:0;cursor:pointer}
+
+/* Timeline */
+.timeline{border-left:1px solid #d8e1eb;margin-left:8px;padding-left:29px;display:grid;gap:24px}
+.job{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:13px;padding:20px 22px;box-shadow:0 4px 16px rgba(15,23,42,.025)}
+.job:before{content:"";position:absolute;width:10px;height:10px;border-radius:50%;background:var(--accent);left:-35px;top:26px;box-shadow:0 0 0 5px #e0f7f3}
+.job-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
+.job h3{font-size:17px;margin:3px 0 0}
+.job .date{font-size:12px;color:var(--accent-dark);font-weight:750}
+.job p{color:#64748b;margin:8px 0 0;font-size:14px}
+.job-details{display:none;margin-top:12px;padding-top:12px;border-top:1px solid var(--line);font-size:13px;color:#334155}
+.job.open .job-details{display:block}
+.job-btn{background:#f1f5f9;border:1px solid #dce4ee;color:#0f172a;font-size:12px;font-weight:650;padding:5px 10px;border-radius:6px;cursor:pointer}
+.job-btn:hover{border-color:var(--accent-dark);color:var(--accent-dark)}
+
+/* Projects with Dynamic Filters & Drill-down Tabs/Accordions */
+.light-filter-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:24px}
+.light-tabs{display:flex;gap:8px;flex-wrap:wrap}
+.light-tab{background:white;border:1px solid var(--line);color:#475569;padding:8px 14px;border-radius:8px;font-size:12.5px;font-weight:650;cursor:pointer;transition:.2s}
+.light-tab:hover{border-color:var(--accent-dark);color:var(--ink)}
+.light-tab.active{background:var(--navy);border-color:var(--navy);color:white}
+.count-pill{font-size:12px;color:var(--muted);font-weight:650}
+
+.projects{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.project{background:var(--surface);border:1px solid var(--line);border-radius:15px;padding:24px;box-shadow:var(--shadow);display:flex;flex-direction:column;transition:.2s}
+.project.hidden{display:none}
+.project-top{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.project-label{font-size:10px;text-transform:uppercase;letter-spacing:.12em;color:var(--accent-dark);font-weight:800}
+.project h3{font-size:20px;letter-spacing:-.025em;margin:12px 0 8px}
+.project p{font-size:14px;color:#64748b;margin:0 0 14px}
+.project-kpi{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.pkpi{background:#f8fafc;border:1px solid #e2e8f0;border-radius:7px;padding:6px 10px;font-size:12px}
+.pkpi b{color:var(--navy)}
+.project .tags{margin-top:auto}
+.project .tag{border-color:#d6e9e6;color:#277c73}
+
+.proj-drawer-btn{margin-top:14px;width:100%;background:#f8fafc;border:1px solid #e2e8f0;color:#0f172a;padding:8px 12px;border-radius:8px;font-size:12.5px;font-weight:700;display:flex;justify-content:space-between;align-items:center;cursor:pointer;transition:.2s}
+.proj-drawer-btn:hover{border-color:var(--accent-dark);color:var(--accent-dark)}
+.proj-drawer{display:none;margin-top:12px;padding-top:12px;border-top:1px solid var(--line);font-size:13px;color:#334155}
+.project.open .proj-drawer{display:block}
+.drawer-tabs{display:flex;gap:6px;margin-bottom:10px}
+.dtab{background:#eef2f7;border:0;padding:5px 10px;border-radius:6px;font-size:11.5px;font-weight:700;color:#475569;cursor:pointer}
+.dtab.active{background:var(--accent);color:#06201e}
+.dpanel{display:none;line-height:1.55}
+.dpanel.active{display:block}
+
+/* Impact Simulator */
+.sim-section{background:linear-gradient(180deg,#ffffff 0%,#f1f5f9 100%);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.sim-grid{display:grid;grid-template-columns:1fr 1.05fr;gap:28px;align-items:stretch}
+.sim-controls,.sim-results{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:26px;box-shadow:var(--shadow)}
+.sim-presets{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
+.preset-btn{background:#f1f5f9;border:1px solid #dce4ee;color:#1e293b;font-size:12px;font-weight:700;padding:6px 11px;border-radius:7px;cursor:pointer}
+.preset-btn.active,.preset-btn:hover{background:var(--navy);color:white;border-color:var(--navy)}
+.slider-group{margin-bottom:20px}
+.slider-group:last-child{margin-bottom:0}
+.slider-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:7px;font-size:13.5px}
+.slider-head span{color:#334155;font-weight:650}
+.slider-head b{color:var(--accent-dark);font-size:15px}
+input[type=range]{width:100%;accent-color:var(--accent-dark);cursor:pointer;height:6px}
+.slider-scale{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);margin-top:3px}
+
+.sim-results{background:var(--navy);color:white;display:flex;flex-direction:column;justify-content:space-between}
+.sim-res-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin:16px 0}
+.res-card{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:16px}
+.res-card .r-lbl{font-size:11.5px;color:#9fb0c3;text-transform:uppercase;letter-spacing:.06em;font-weight:700}
+.res-card .r-val{font-size:26px;font-weight:850;color:var(--accent2);margin:5px 0 3px;letter-spacing:-.03em}
+.res-card .r-sub{font-size:12px;color:#cbd5e1}
+.sim-bar-wrap{margin-top:10px}
+.sim-bar-label{display:flex;justify-content:space-between;font-size:12px;color:#cbd5e1;margin-bottom:6px}
+.sim-bar{height:10px;border-radius:999px;background:rgba(255,255,255,.12);overflow:hidden}
+.sim-bar-fill{height:100%;background:linear-gradient(90deg,#16b8a6,#72e0d1);width:68%;transition:width .25s ease}
+.sim-note{font-size:12px;color:#94a3b8;margin-top:16px;padding-top:14px;border-top:1px solid rgba(255,255,255,.12)}
+
+/* Certifications with Filter */
+.cert-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.cert-item{background:#fff;border:1px solid var(--line);border-radius:11px;padding:15px 16px;transition:.2s}
+.cert-item.hidden{display:none}
+.cert-item b{display:block;font-size:13px;line-height:1.4}
+.cert-item span{display:block;color:var(--muted);font-size:11px;margin-top:5px}
+.cert-note{color:var(--muted);font-size:12px;margin:15px 0 0}
+
+/* Contact & Footer */
+.contact{background:linear-gradient(120deg,#0c1728,#123344);color:white;text-align:center;padding:76px 0}
+.contact h2{font-size:clamp(30px,4vw,44px);letter-spacing:-.04em;margin:10px 0}
+.contact p{color:#b9c8d6;max-width:600px;margin:0 auto 25px}
+.contact .actions{justify-content:center}
+footer{background:#080e18;color:#8292a6;padding:23px 0;font-size:12px}
+.foot{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
+
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .65s ease,transform .65s ease}
+.reveal.visible{opacity:1;transform:none}
+
+/* Role visibility helpers */
+[data-role-view="tech"]{display:none}
+body.role-tech [data-role-view="exec"]{display:none}
+body.role-tech [data-role-view="tech"]{display:block}
+body.role-tech .kpi-strip[data-role-view="tech"]{display:grid}
+body.role-exec .kpi-strip[data-role-view="exec"]{display:grid}
+
+@media(max-width:920px){
+  .hero-grid,.about-grid,.sim-grid{grid-template-columns:1fr;gap:32px}
+  .kpi-strip{grid-template-columns:repeat(2,1fr)}
+  .profile-card{max-width:460px}
+  .expertise{grid-template-columns:repeat(2,1fr)}
+  .cert-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:760px){
+  nav{display:none;position:absolute;top:72px;left:0;right:0;padding:20px 24px;background:#0b1220;flex-direction:column;align-items:flex-start;border-bottom:1px solid rgba(255,255,255,.1)}
+  .nav.open nav{display:flex}
+  .menu{display:block}
+  .hero{padding:54px 0 64px}
+  section{padding:64px 0}
+}
+@media(max-width:540px){
+  .wrap{width:min(100% - 32px,1120px)}
+  .expertise,.projects,.cert-grid,.sim-res-grid,.kpi-strip{grid-template-columns:1fr}
+  .hero h1{font-size:38px}
+  .hero p{font-size:16px}
+  .profile-card{padding:20px}
+  .foot{flex-direction:column}
+  .role-btn{padding:5px 8px;font-size:11px}
+}
+</style>
+</head>
+<body class="role-exec">
+<header>
+  <div class="wrap nav" id="nav">
+    <a class="brand" href="#inicio">MICHEL ALAN <span>LOPEZ LARA</span></a>
+    <div class="role-switcher" role="group" aria-label="Selector de vista por rol">
+      <button type="button" class="role-btn active" id="btn-exec" onclick="setRole('exec')">Vista Ejecutiva</button>
+      <button type="button" class="role-btn" id="btn-tech" onclick="setRole('tech')">Vista Técnica</button>
+    </div>
+    <button class="menu" aria-label="Abrir menú" onclick="document.getElementById('nav').classList.toggle('open')">☰</button>
+    <nav>
+      <a href="#perfil">Perfil</a>
+      <a href="#expertise">Especialidades</a>
+      <a href="#experiencia">Experiencia</a>
+      <a href="#proyectos">Proyectos</a>
+      <a href="#simulador">Simulador ROI</a>
+      <a href="#certificaciones">Certificaciones</a>
+      <a href="#contacto" class="nav-cta">Conectar ↗</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero" id="inicio">
+    <div class="wrap">
+      <div class="hero-grid">
+        <div>
+          <span class="role-badge" id="hero-role-badge">● Modo Vista Ejecutiva · Valor de Negocio &amp; Gobernanza</span>
+          <div class="eyebrow">Enterprise Architecture · Cloud · Data &amp; AI</div>
+
+          <!-- Executive Headline & Summary -->
+          <div data-role-view="exec">
+            <h1>Arquitectura empresarial que transforma <em>estrategia en escala</em>.</h1>
+            <p>Más de 9 años impulsando transformación digital, gobierno de datos y adopción segura de Inteligencia Artificial en banca, nube y plataformas críticas para la toma de decisiones ejecutivas.</p>
+          </div>
+
+          <!-- Technical Headline & Summary -->
+          <div data-role-view="tech">
+            <h1>Sistemas distribuidos, <em>RAG &amp; Multi-Cloud</em> listos para producción.</h1>
+            <p>Diseño de arquitecturas cloud-native (AWS, GCP, Azure), modelado ArchiMate/BIAN/TM Forum, pipelines de datos y agentes/LLMs con trazabilidad, Zero Trust y control de costos.</p>
+          </div>
+
+          <div class="actions">
+            <a class="btn primary" href="#proyectos">Explorar proyectos</a>
+            <a class="btn outline" href="#simulador">Simular impacto</a>
+            <a class="btn outline" href="#contacto">Contactar</a>
+          </div>
+
+          <!-- Executive KPI Strip -->
+          <div class="kpi-strip" data-role-view="exec">
+            <div class="kpi-box"><div class="kpi-val">+9 años</div><div class="kpi-lbl">Transformación digital y arquitectura</div></div>
+            <div class="kpi-box"><div class="kpi-val">Banca &amp; Nube</div><div class="kpi-lbl">Sistemas críticos y alta disponibilidad</div></div>
+            <div class="kpi-box"><div class="kpi-val">ISO 42001 / NIST</div><div class="kpi-lbl">Gobierno de datos e IA responsable</div></div>
+            <div class="kpi-box"><div class="kpi-val">Time-to-Value</div><div class="kpi-lbl">Alineación de CAPEX/OPEX con negocio</div></div>
+          </div>
+
+          <!-- Technical KPI Strip -->
+          <div class="kpi-strip" data-role-view="tech">
+            <div class="kpi-box"><div class="kpi-val">AWS · GCP · Azure</div><div class="kpi-lbl">Arquitecturas multi-cloud y serverless</div></div>
+            <div class="kpi-box"><div class="kpi-val">LLM · RAG · Agentes</div><div class="kpi-lbl">Evaluación, guardrails y observabilidad</div></div>
+            <div class="kpi-box"><div class="kpi-val">TOGAF · ArchiMate</div><div class="kpi-lbl">BIAN, TM Forum, ACORD, DAMA-DMBOK</div></div>
+            <div class="kpi-box"><div class="kpi-val">Zero Trust · FinOps</div><div class="kpi-lbl">Seguridad, identidad y eficiencia de cómputo</div></div>
+          </div>
+        </div>
+
+        <aside class="profile-card">
+          <div class="monogram">ML</div>
+          <strong>Michel Alan López Lara</strong>
+          <small>Enterprise Data, Cloud &amp; AI Architect</small>
+          <hr>
+          <div class="statline"><span>Experiencia</span><b>+9 años</b></div>
+          <div class="statline"><span>Nubes</span><b>AWS · GCP · Azure</b></div>
+          <div class="statline"><span>Dominios</span><b>Banca · Cloud · IA</b></div>
+          <div class="statline"><span>Estándares</span><b>TOGAF · NIST · ISO 42001</b></div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section id="perfil">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div class="kicker">Perfil &amp; Enfoque</div>
+        <h2>Diseño arquitectónico con rigor metodológico y visión práctica.</h2>
+        <p>Puente entre estrategia de negocio, gobierno de datos/IA e ingeniería de sistemas escalables.</p>
+      </div>
+
+      <div class="about-grid">
+        <div class="about-copy reveal">
+          <div data-role-view="exec">
+            <p>He liderado el diseño e implementación de soluciones nativas en la nube, arquitecturas de datos federadas y flujos de Inteligencia Artificial generativa orientados a eficiencia operativa, control de riesgos y cumplimiento normativo.</p>
+            <p>Mi trabajo conecta a dirección, producto, seguridad e ingeniería mediante marcos de referencia claros, hojas de ruta por horizontes y métricas accionables de valor.</p>
+          </div>
+          <div data-role-view="tech">
+            <p>Experiencia en diseño end-to-end sobre AWS, GCP y Azure, modelado empresarial en ArchiMate, estándares sectoriales (BIAN, TM Forum eTOM/SID, ACORD) y arquitecturas de datos y GenAI/RAG con control de calidad y seguridad.</p>
+            <p>Enfoque en contratos de API estandarizados, identidad y acceso (IAM/OAuth2), observabilidad, FinOps/Green AI y coordinación de equipos multidisciplinarios y DevOps.</p>
+          </div>
+        </div>
+
+        <div class="principles reveal" id="principios-accordion">
+          <div class="accordion-item open">
+            <button type="button" class="accordion-trigger" onclick="toggleAccordion(this)">
+              <div>
+                <b>Arquitectura Guiada por Estándares</b>
+                <small>TOGAF, ArchiMate, BIAN, TM Forum, DAMA-DMBOK</small>
+              </div>
+              <span class="acc-icon">+</span>
+            </button>
+            <div class="accordion-panel">
+              <p>Modelado trazable de capacidades, procesos y datos para reducir ambigüedad entre negocio y tecnología y acelerar la evolución de sistemas legados.</p>
+              <div class="acc-metrics">
+                <span class="acc-pill">Trazabilidad extremo a extremo</span>
+                <span class="acc-pill">Interoperabilidad</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <button type="button" class="accordion-trigger" onclick="toggleAccordion(this)">
+              <div>
+                <b>IA Confiable y Gobierno de Datos</b>
+                <small>NIST AI RMF, ISO/IEC 42001, RAG evaluable y Zero Trust</small>
+              </div>
+              <span class="acc-icon">+</span>
+            </button>
+            <div class="accordion-panel">
+              <p>Integración de modelos y agentes con control de fuentes, evaluación de respuestas, privacidad y políticas de seguridad desde el diseño.</p>
+              <div class="acc-metrics">
+                <span class="acc-pill">Menor riesgo operativo</span>
+                <span class="acc-pill">Auditoría y cumplimiento</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <button type="button" class="accordion-trigger" onclick="toggleAccordion(this)">
+              <div>
+                <b>Resiliencia, Costo y Ejecución</b>
+                <small>Multi-cloud, automatización DevOps y eficiencia sostenible</small>
+              </div>
+              <span class="acc-icon">+</span>
+            </button>
+            <div class="accordion-panel">
+              <p>Sistemas dimensionados para la carga real del negocio, evitando sobreaprovisionamiento y cuidando disponibilidad, latencia y sostenibilidad.</p>
+              <div class="acc-metrics">
+                <span class="acc-pill">Alta disponibilidad</span>
+                <span class="acc-pill">Optimización OPEX</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="dark-section" id="expertise">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div class="kicker">Especialidades</div>
+        <h2>Capacidades clave filtrables por dominio o palabra clave.</h2>
+        <p>Explora las áreas principales de arquitectura empresarial, nube, datos, seguridad e Inteligencia Artificial.</p>
+      </div>
+
+      <div class="filter-bar reveal">
+        <div class="tabs" id="skill-tabs">
+          <button type="button" class="tab-btn active" onclick="filterSkills('all', this)">Todas</button>
+          <button type="button" class="tab-btn" onclick="filterSkills('ea', this)">Enterprise &amp; Governance</button>
+          <button type="button" class="tab-btn" onclick="filterSkills('cloud', this)">Cloud &amp; APIs</button>
+          <button type="button" class="tab-btn" onclick="filterSkills('ai', this)">Data &amp; GenAI</button>
+          <button type="button" class="tab-btn" onclick="filterSkills('sec', this)">Security &amp; SRE</button>
+        </div>
+        <input type="search" class="search-input" id="skill-search" placeholder="Filtrar especialidad (ej. RAG, BIAN, AWS)..." oninput="applySkillFilters()">
+      </div>
+
+      <div class="expertise" id="skills-grid">
+        <article class="skill" data-cat="ea">
+          <div class="skill-top"><span class="symbol">◈</span><span class="skill-domain">Enterprise Architecture</span></div>
+          <h3>Arquitectura Empresarial y Sectorial</h3>
+          <p>Diseño de marcos de referencia, catálogos de servicios y hojas de ruta alineadas con objetivos estratégicos.</p>
+          <div class="tags"><span class="tag">TOGAF</span><span class="tag">ArchiMate</span><span class="tag">BIAN</span><span class="tag">TM Forum</span></div>
+          <div class="skill-expand">Conexión entre modelo operativo, dominios de negocio, aplicaciones e infraestructura con visión multi-horizonte.</div>
+          <button type="button" class="mini-toggle" onclick="toggleSkillCard(this)">Ver detalle +</button>
+        </article>
+
+        <article class="skill" data-cat="cloud">
+          <div class="skill-top"><span class="symbol">☁</span><span class="skill-domain">Cloud &amp; Integration</span></div>
+          <h3>Arquitectura Cloud-Native &amp; APIs</h3>
+          <p>Soluciones escalables y seguras sobre AWS, GCP y Azure con estandarización de contratos y desacoplamiento.</p>
+          <div class="tags"><span class="tag">AWS</span><span class="tag">GCP</span><span class="tag">Azure</span><span class="tag">API Gateway</span></div>
+          <div class="skill-expand">Diseño de servicios, autenticación máquina a máquina, patrones orientados a eventos y control de cuotas/latencia.</div>
+          <button type="button" class="mini-toggle" onclick="toggleSkillCard(this)">Ver detalle +</button>
+        </article>
+
+        <article class="skill" data-cat="ai">
+          <div class="skill-top"><span class="symbol">✦</span><span class="skill-domain">Data &amp; Generative AI</span></div>
+          <h3>Pipelines de Datos, RAG y Orquestación</h3>
+          <p>Arquitecturas de datos y flujos con LLMs, recuperación aumentada y sistemas multi-agente orientados a casos de uso reales.</p>
+          <div class="tags"><span class="tag">LLM</span><span class="tag">RAG</span><span class="tag">Multi-Agent</span><span class="tag">DAMA-DMBOK</span></div>
+          <div class="skill-expand">Énfasis en calidad del contexto recuperado, métricas de evaluación, trazabilidad y control de alucinaciones.</div>
+          <button type="button" class="mini-toggle" onclick="toggleSkillCard(this)">Ver detalle +</button>
+        </article>
+
+        <article class="skill" data-cat="ea">
+          <div class="skill-top"><span class="symbol">⚖</span><span class="skill-domain">Governance &amp; Compliance</span></div>
+          <h3>Gobierno, Riesgo y Cumplimiento</h3>
+          <p>Alineación de arquitecturas y modelos de IA con marcos de control, auditoría y gestión de riesgos.</p>
+          <div class="tags"><span class="tag">NIST AI RMF</span><span class="tag">ISO/IEC 42001</span><span class="tag">COBIT</span><span class="tag">DCAM</span></div>
+          <div class="skill-expand">Estructuración de políticas, controles preventivos y criterios de gobernanza para adopción corporativa responsable.</div>
+          <button type="button" class="mini-toggle" onclick="toggleSkillCard(this)">Ver detalle +</button>
+        </article>
+
+        <article class="skill" data-cat="sec">
+          <div class="skill-top"><span class="symbol">🛡</span><span class="skill-domain">Security &amp; Identity</span></div>
+          <h3>Zero Trust &amp; Seguridad de Identidad</h3>
+          <p>Protección de APIs, cargas en nube y flujos de IA bajo principio de mínimo privilegio y verificación continua.</p>
+          <div class="tags"><span class="tag">Zero Trust</span><span class="tag">OAuth 2.0</span><span class="tag">SABSA</span><span class="tag">NIST</span></div>
+          <div class="skill-expand">Segmentación, gestión de credenciales y flujos seguros entre servicios y consumidores internos/externos.</div>
+          <button type="button" class="mini-toggle" onclick="toggleSkillCard(this)">Ver detalle +</button>
+        </article>
+
+        <article class="skill" data-cat="sec">
+          <div class="skill-top"><span class="symbol">⚙</span><span class="skill-domain">Delivery &amp; SRE</span></div>
+          <h3>Liderazgo Técnico, DevOps y FinOps</h3>
+          <p>Acompañamiento a equipos de desarrollo, DevOps y funcionales con observabilidad, confiabilidad y eficiencia energética/económica.</p>
+          <div class="tags"><span class="tag">SRE</span><span class="tag">FinOps</span><span class="tag">Green AI</span><span class="tag">DevOps</span></div>
+          <div class="skill-expand">Estandarización de revisiones técnicas, diseño de flujos y optimización continua del costo total de operación.</div>
+          <button type="button" class="mini-toggle" onclick="toggleSkillCard(this)">Ver detalle +</button>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="experiencia">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div class="kicker">Trayectoria</div>
+        <h2>Experiencia en entornos de alta exigencia operativa.</h2>
+        <p>Participación en sistemas financieros centrales, modernización móvil, arquitectura cloud/datos y soluciones con IA.</p>
+      </div>
+
+      <div class="timeline reveal">
+        <article class="job open">
+          <div class="job-head">
+            <div>
+              <div class="date">Arquitectura Empresarial, Cloud, Datos &amp; IA</div>
+              <h3>Enterprise Data, Cloud &amp; AI Architect</h3>
+            </div>
+            <button type="button" class="job-btn" onclick="toggleJob(this)">Ocultar notas</button>
+          </div>
+          <p>Diseño de soluciones nativas en AWS y GCP, arquitecturas de datos federadas y pipelines de IA generativa/RAG alineados a marcos de gobernanza y seguridad.</p>
+          <div class="job-details">
+            Definición de estándares de API, modelos de referencia y supervisión técnica de equipos multidisciplinarios y DevOps para llevar iniciativas de nube y datos a operación.
+          </div>
+        </article>
+
+        <article class="job">
+          <div class="job-head">
+            <div>
+              <div class="date">Banca Core &amp; Transformación Digital</div>
+              <h3>Arquitectura de Sistemas Financieros y Móviles</h3>
+            </div>
+            <button type="button" class="job-btn" onclick="toggleJob(this)">Ver notas</button>
+          </div>
+          <p>Participación en implementación de core bancario (TEMENOS) y gestión de tarjetas (BPC), además del diseño de arquitectura de migración para aplicación móvil bancaria.</p>
+          <div class="job-details">
+            Coordinación de requerimientos funcionales, integración de servicios críticos y patrones escalables para canales digitales de alto volumen.
+          </div>
+        </article>
+
+        <article class="job">
+          <div class="job-head">
+            <div>
+              <div class="date">Gobierno, Auditoría &amp; Mejora Continua</div>
+              <h3>Alineación Normativa y Marcos de Referencia</h3>
+            </div>
+            <button type="button" class="job-btn" onclick="toggleJob(this)">Ver notas</button>
+          </div>
+          <p>Aplicación de TOGAF, ArchiMate, BIAN, TM Forum, ACORD, DAMA-DMBOK, DCAM, COBIT, NIST, NIST AI RMF, SABSA, OSA e ISO/IEC 42001.</p>
+          <div class="job-details">
+            Formación continua en auditoría y estándares ISO para fortalecer control, trazabilidad y madurez arquitectónica en organizaciones complejas.
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="proyectos">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div class="kicker">Proyectos &amp; Casos</div>
+        <h2>Arquitecturas, plataformas y publicaciones técnicas.</h2>
+        <p>Filtra por categoría y abre cada tarjeta para revisar enfoque de arquitectura, entregables y contexto.</p>
+      </div>
+
+      <div class="light-filter-bar reveal">
+        <div class="light-tabs" id="proj-tabs">
+          <button type="button" class="light-tab active" onclick="filterProjects('all', this)">Todos</button>
+          <button type="button" class="light-tab" onclick="filterProjects('platform', this)">Plataformas &amp; Cloud</button>
+          <button type="button" class="light-tab" onclick="filterProjects('ai', this)">IA &amp; Productos</button>
+          <button type="button" class="light-tab" onclick="filterProjects('web', this)">Portafolio &amp; Docs</button>
+        </div>
+        <span class="count-pill" id="proj-count">Mostrando 4 de 4 iniciativas</span>
+      </div>
+
+      <div class="projects" id="projects-grid">
+        <article class="project" data-pcat="platform">
+          <div class="project-top"><span class="project-label">Plataforma de Referencia</span><span class="tag">Enterprise AI</span></div>
+          <h3>TerraNova AI Enterprise Transformation Platform</h3>
+          <p>Arquitectura de referencia para transformación empresarial con IA, cubriendo madurez, seguridad Zero Trust, Green AI y gobernanza.</p>
+          <div class="project-kpi">
+            <span class="pkpi"><b>Entregables:</b> Especificaciones &amp; Catálogo</span>
+            <span class="pkpi"><b>Visuales:</b> Hojas de ruta y diagramas</span>
+          </div>
+          <div class="tags"><span class="tag">Zero Trust AI</span><span class="tag">Green AI</span><span class="tag">Gobernanza</span></div>
+          <button type="button" class="proj-drawer-btn" onclick="toggleProjectDrawer(this)"><span>Inspect architecture details</span><span>▾</span></button>
+          <div class="proj-drawer">
+            <div class="drawer-tabs">
+              <button type="button" class="dtab active" onclick="switchDrawerTab(this, 'arch')">Arquitectura</button>
+              <button type="button" class="dtab" onclick="switchDrawerTab(this, 'gov')">Gobierno</button>
+              <button type="button" class="dtab" onclick="switchDrawerTab(this, 'road')">Roadmap</button>
+            </div>
+            <div class="dpanel active">Estructura modular con catálogo de servicios, controles de acceso y separación de responsabilidades entre datos, modelos y aplicaciones.</div>
+            <div class="dpanel">Alineación con principios de seguridad Zero Trust, gestión de riesgos de IA y eficiencia energética en cargas de cómputo.</div>
+            <div class="dpanel">Planificación por horizontes para pasar de pilotos controlados a capacidades transversales estandarizadas.</div>
+          </div>
+        </article>
+
+        <article class="project" data-pcat="platform">
+          <div class="project-top"><span class="project-label">Cloud &amp; API Security</span><span class="tag">AWS · M2M</span></div>
+          <h3>Supply-Chain-API con Cognito &amp; API Gateway</h3>
+          <p>Backend en AWS API Gateway integrado con Amazon Cognito bajo flujo OAuth 2.0 client credentials para comunicación máquina a máquina.</p>
+          <div class="project-kpi">
+            <span class="pkpi"><b>Auth:</b> OAuth 2.0 M2M</span>
+            <span class="pkpi"><b>Stack:</b> API Gateway + Cognito</span>
+          </div>
+          <div class="tags"><span class="tag">AWS API Gateway</span><span class="tag">Amazon Cognito</span><span class="tag">OAuth 2.0</span></div>
+          <button type="button" class="proj-drawer-btn" onclick="toggleProjectDrawer(this)"><span>Inspect architecture details</span><span>▾</span></button>
+          <div class="proj-drawer">
+            <div class="drawer-tabs">
+              <button type="button" class="dtab active" onclick="switchDrawerTab(this, 'arch')">Arquitectura</button>
+              <button type="button" class="dtab" onclick="switchDrawerTab(this, 'gov')">Seguridad</button>
+              <button type="button" class="dtab" onclick="switchDrawerTab(this, 'road')">Operación</button>
+            </div>
+            <div class="dpanel active">Exposición controlada de endpoints de cadena de suministro a través de API Gateway con validación de tokens emitidos por Cognito.</div>
+            <div class="dpanel">Autenticación no interactiva mediante client credentials, aislando permisos y reduciendo superficie de exposición.</div>
+            <div class="dpanel">Base extensible para trazabilidad de llamadas, rotación de secretos y control de tráfico por cliente.</div>
+          </div>
+        </article>
+
+        <article class="project" data-pcat="ai">
+          <div class="project-top"><span class="project-label">Publicación Técnica</span><span class="tag">Ebook / Kindle</span></div>
+          <h3>50 ChatGPT Prompts for Lawyers</h3>
+          <p>Guía práctica enfocada en productividad, investigación y redacción asistida por IA aplicada al contexto legal, con portada y estructura editorial propia.</p>
+          <div class="project-kpi">
+            <span class="pkpi"><b>Formato:</b> Kindle / KPF</span>
+            <span class="pkpi"><b>Enfoque:</b> Productividad &amp; Redacción</span>
+          </div>
+          <div class="tags"><span class="tag">Prompt Engineering</span><span class="tag">Legal AI</span><span class="tag">Publicación</span></div>
+          <button type="button" class="proj-drawer-btn" onclick="toggleProjectDrawer(this)"><span>Inspect details</span><span>▾</span></button>
+          <div class="proj-drawer">
+            <div class="drawer-tabs">
+              <button type="button" class="dtab active" onclick="switchDrawerTab(this, 'arch')">Estructura</button>
+              <button type="button" class="dtab" onclick="switchDrawerTab(this, 'gov')">Criterio</button>
+              <button type="button" class="dtab" onclick="switchDrawerTab(this, 'road')">Alcance</button>
+            </div>
+            <div class="dpanel active">Conjunto de 50 prompts categorizados para apoyo en análisis, síntesis, investigación y borrador de documentos.</div>
+            <div class="dpanel">Promueve revisión humana, verificación de fuentes y claridad en la formulación de instrucciones.</div>
+            <div class="dpanel">Diseñado como recurso de referencia rápida para profesionales del derecho que integran IA en su flujo diario.</div>
+          </div>
+        </article>
+
+        <article class="project" data-pcat="web">
+          <div class="project-top"><span class="project-label">Portal Personal</span><span class="tag">Arquitectura &amp; Código</span></div>
+          <h3>Portafolio Minimalista &amp; Hub Técnico</h3>
+          <p>Sitio personal y blog técnico construido desde cero con estética limpia, panel administrativo autenticado, diagramas de arquitectura y artículos.</p>
+          <div class="project-kpi">
+            <span class="pkpi"><b>Contenido:</b> Diagramas, Código &amp; Blog</span>
+            <span class="pkpi"><b>Estilo:</b> Minimalista &amp; Funcional</span>
+          </div>
+          <div class="tags"><span class="tag">Web Architecture</span><span class="tag">Diagrams</span><span class="tag">Admin Panel</span></div>
+          <button type="button" class="proj-drawer-btn" onclick="toggleProjectDrawer(this)"><span>Inspect details</span><span>▾</span></button>
+          <div class="proj-drawer">
+            <div class="drawer-tabs">
+              <button type="button" class="dtab active" onclick="switchDrawerTab(this, 'arch')">Diseño</button>
+              <button type="button" class="dtab" onclick="switchDrawerTab(this, 'gov')">Gestión</button>
+              <button type="button" class="dtab" onclick="switchDrawerTab(this, 'road')">Evolución</button>
+            </div>
+            <div class="dpanel active">Interfaz sobria enfocada en legibilidad, jerarquía tipográfica y consulta rápida de notas técnicas y arquitecturas.</div>
+            <div class="dpanel">Acceso autenticado para administrar publicaciones, recursos técnicos y piezas visuales del portafolio.</div>
+            <div class="dpanel">Repositorio vivo de patrones cloud, RAG, observabilidad y divulgación técnica.</div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="sim-section" id="simulador">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div class="kicker">Simulador de Valor e Impacto</div>
+        <h2>Estima eficiencia operativa y ahorro potencial en cloud/IA.</h2>
+        <p>Ajusta los parámetros de tu organización para proyectar horas liberadas, reducción de incidencias/retrabajo y optimización de costos.</p>
+      </div>
+
+      <div class="sim-grid reveal">
+        <div class="sim-controls">
+          <div class="sim-presets">
+            <button type="button" class="preset-btn active" onclick="applyPreset('mid', this)">Empresa Media</button>
+            <button type="button" class="preset-btn" onclick="applyPreset('bank', this)">Banca / Finanzas</button>
+            <button type="button" class="preset-btn" onclick="applyPreset('ai', this)">Escalamiento GenAI</button>
+          </div>
+
+          <div class="slider-group">
+            <div class="slider-head"><span>Especialistas / Ingenieros impactados</span><b id="val-team">25</b></div>
+            <input type="range" id="rng-team" min="5" max="150" step="5" value="25" oninput="updateSim()">
+            <div class="slider-scale"><span>5</span><span>75</span><span>150</span></div>
+          </div>
+
+          <div class="slider-group">
+            <div class="slider-head"><span>Gasto mensual estimado Cloud + IA (USD)</span><b id="val-spend">$40,000</b></div>
+            <input type="range" id="rng-spend" min="5000" max="250000" step="5000" value="40000" oninput="updateSim()">
+            <div class="slider-scale"><span>$5k</span><span>$125k</span><span>$250k</span></div>
+          </div>
+
+          <div class="slider-group">
+            <div class="slider-head"><span>Horas semanales en tareas repetitivas / búsqueda</span><b id="val-hours">8 h</b></div>
+            <input type="range" id="rng-hours" min="2" max="25" step="1" value="8" oninput="updateSim()">
+            <div class="slider-scale"><span>2 h</span><span>13 h</span><span>25 h</span></div>
+          </div>
+
+          <div class="slider-group">
+            <div class="slider-head"><span>Nivel de madurez de gobierno y estándares</span><b id="val-gov">Media (60%)</b></div>
+            <input type="range" id="rng-gov" min="20" max="100" step="10" value="60" oninput="updateSim()">
+            <div class="slider-scale"><span>Inicial (20%)</span><span>Media (60%)</span><span>Madura (100%)</span></div>
+          </div>
+        </div>
+
+        <div class="sim-results">
+          <div>
+            <div class="eyebrow">Proyección Estimada (Anualizada)</div>
+            <div class="sim-res-grid">
+              <div class="res-card">
+                <div class="r-lbl">Ahorro Cloud + IA</div>
+                <div class="r-val" id="out-savings">$86,400</div>
+                <div class="r-sub" id="out-savings-pct">18% optimización OPEX</div>
+              </div>
+              <div class="res-card">
+                <div class="r-lbl">Capacidad Liberada</div>
+                <div class="r-val" id="out-hours">3,120 h/año</div>
+                <div class="r-sub" id="out-fte">~1.5 FTE equivalentes</div>
+              </div>
+              <div class="res-card">
+                <div class="r-lbl">Reducción de Riesgo / Reproceso</div>
+                <div class="r-val" id="out-risk">-34%</div>
+                <div class="r-sub">Por estándares y controles</div>
+              </div>
+              <div class="res-card">
+                <div class="r-lbl">Índice de Preparación IA</div>
+                <div class="r-val" id="out-score">74 / 100</div>
+                <div class="r-sub" id="out-tier">Gobierno en consolidación</div>
+              </div>
+            </div>
+
+            <div class="sim-bar-wrap">
+              <div class="sim-bar-label"><span>Índice de Madurez Arquitectónica &amp; Operativa</span><b id="out-bar-pct">74%</b></div>
+              <div class="sim-bar"><div class="sim-bar-fill" id="out-bar-fill"></div></div>
+            </div>
+          </div>
+
+          <div class="sim-note">
+            * Simulación ilustrativa basada en parámetros ingresados para dimensionar impacto potencial de estandarización cloud, gobierno de datos/IA y automatización.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="certificaciones">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div class="kicker">Marcos, Estándares &amp; Formación</div>
+        <h2>Bases metodológicas y de cumplimiento.</h2>
+        <p>Referentes aplicados en arquitectura empresarial, gobierno de datos, seguridad e Inteligencia Artificial.</p>
+      </div>
+
+      <div class="light-filter-bar reveal">
+        <div class="light-tabs" id="cert-tabs">
+          <button type="button" class="light-tab active" onclick="filterCerts('all', this)">Todos</button>
+          <button type="button" class="light-tab" onclick="filterCerts('arch', this)">Arquitectura &amp; Dominios</button>
+          <button type="button" class="light-tab" onclick="filterCerts('data', this)">Datos &amp; IA</button>
+          <button type="button" class="light-tab" onclick="filterCerts('gov', this)">Gobierno &amp; Auditoría</button>
+        </div>
+      </div>
+
+      <div class="cert-grid reveal" id="certs-grid">
+        <div class="cert-item" data-ccat="arch"><b>TOGAF &amp; ArchiMate</b><span>Arquitectura empresarial y modelado</span></div>
+        <div class="cert-item" data-ccat="arch"><b>BIAN &amp; ACORD</b><span>Estándares de banca y seguros</span></div>
+        <div class="cert-item" data-ccat="arch"><b>TM Forum (eTOM &amp; SID) &amp; OSA</b><span>Procesos, información y arquitectura de servicios</span></div>
+        <div class="cert-item" data-ccat="data"><b>DAMA-DMBOK &amp; DCAM</b><span>Gestión y madurez de datos</span></div>
+        <div class="cert-item" data-ccat="data"><b>NIST AI RMF &amp; ISO/IEC 42001</b><span>Gestión de riesgos y sistemas de IA</span></div>
+        <div class="cert-item" data-ccat="gov"><b>COBIT, NIST &amp; SABSA</b><span>Gobierno TI, ciberseguridad y arquitectura de seguridad</span></div>
+        <div class="cert-item" data-ccat="gov"><b>Auditoría y Estándares ISO</b><span>Módulos de formación vía Mastermind Assurance</span></div>
+      </div>
+      <p class="cert-note">Marcos y programas formativos alineados con prácticas de arquitectura empresarial, gobierno de datos/IA y aseguramiento.</p>
+    </div>
+  </section>
+
+  <section class="contact" id="contacto">
+    <div class="wrap reveal">
+      <div class="kicker">Contacto</div>
+      <h2>¿Conversemos sobre tu próxima arquitectura o iniciativa de IA?</h2>
+      <p>Disponible para roles de Enterprise Architect, Cloud Architect o consultoría estratégica en nube, datos e Inteligencia Artificial.</p>
+      <div class="actions">
+        <a class="btn primary" href="mailto:ingalopez11@gmail.com">Enviar correo</a>
+        <a class="btn outline" href="https://www.linkedin.com" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+        <a class="btn outline" href="https://github.com" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <span>© <span id="year">2026</span> Michel Alan López Lara · Enterprise &amp; AI Architect</span>
+    <span>Enterprise Architecture · Multi-Cloud · Data &amp; AI</span>
+  </div>
+</footer>
+
+<script>
+document.getElementById('year').textContent = new Date().getFullYear();
+
+// Role Switcher (Executive vs Technical)
+function setRole(role) {
+  const isTech = role === 'tech';
+  document.body.classList.toggle('role-tech', isTech);
+  document.body.classList.toggle('role-exec', !isTech);
+  document.getElementById('btn-exec').classList.toggle('active', !isTech);
+  document.getElementById('btn-tech').classList.toggle('active', isTech);
+  const badge = document.getElementById('hero-role-badge');
+  if (badge) {
+    badge.textContent = isTech
+      ? '● Modo Vista Técnica · Sistemas, Multi-Cloud, RAG & Estándares'
+      : '● Modo Vista Ejecutiva · Valor de Negocio & Gobernanza';
+  }
+}
+
+// Accordions in Profile
+function toggleAccordion(btn) {
+  const item = btn.closest('.accordion-item');
+  item.classList.toggle('open');
+}
+
+// Expertise Filter & Search
+let activeSkillCat = 'all';
+function filterSkills(cat, el) {
+  activeSkillCat = cat;
+  document.querySelectorAll('#skill-tabs .tab-btn').forEach(b => b.classList.remove('active'));
+  if (el) el.classList.add('active');
+  applySkillFilters();
+}
+function applySkillFilters() {
+  const q = (document.getElementById('skill-search').value || '').trim().toLowerCase();
+  document.querySelectorAll('#skills-grid .skill').forEach(card => {
+    const matchesCat = activeSkillCat === 'all' || card.dataset.cat === activeSkillCat;
+    const matchesText = !q || card.textContent.toLowerCase().includes(q);
+    card.classList.toggle('hidden', !(matchesCat && matchesText));
+  });
+}
+function toggleSkillCard(btn) {
+  const card = btn.closest('.skill');
+  const expanded = card.classList.toggle('expanded');
+  btn.textContent = expanded ? 'Ocultar detalle −' : 'Ver detalle +';
+}
+
+// Experience Notes Toggle
+function toggleJob(btn) {
+  const job = btn.closest('.job');
+  const open = job.classList.toggle('open');
+  btn.textContent = open ? 'Ocultar notas' : 'Ver notas';
+}
+
+// Projects Filter & Drawers
+let activeProjCat = 'all';
+function filterProjects(cat, el) {
+  activeProjCat = cat;
+  document.querySelectorAll('#proj-tabs .light-tab').forEach(b => b.classList.remove('active'));
+  if (el) el.classList.add('active');
+  let visibleCount = 0;
+  const cards = document.querySelectorAll('#projects-grid .project');
+  cards.forEach(c => {
+    const show = cat === 'all' || c.dataset.pcat === cat;
+    c.classList.toggle('hidden', !show);
+    if (show) visibleCount++;
+  });
+  const counter = document.getElementById('proj-count');
+  if (counter) counter.textContent = `Mostrando ${visibleCount} de ${cards.length} iniciativas`;
+}
+function toggleProjectDrawer(btn) {
+  const card = btn.closest('.project');
+  card.classList.toggle('open');
+}
+function switchDrawerTab(btn, panelKey) {
+  const drawer = btn.closest('.proj-drawer');
+  const tabs = Array.from(drawer.querySelectorAll('.dtab'));
+  const panels = Array.from(drawer.querySelectorAll('.dpanel'));
+  const idx = tabs.indexOf(btn);
+  tabs.forEach(t => t.classList.remove('active'));
+  panels.forEach(p => p.classList.remove('active'));
+  btn.classList.add('active');
+  if (panels[idx]) panels[idx].classList.add('active');
+}
+
+// Impact Simulator
+function applyPreset(type, btn) {
+  document.querySelectorAll('.preset-btn').forEach(b => b.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+  const team = document.getElementById('rng-team');
+  const spend = document.getElementById('rng-spend');
+  const hours = document.getElementById('rng-hours');
+  const gov = document.getElementById('rng-gov');
+  if (type === 'bank') {
+    team.value = 80; spend.value = 160000; hours.value = 10; gov.value = 70;
+  } else if (type === 'ai') {
+    team.value = 40; spend.value = 95000; hours.value = 12; gov.value = 50;
+  } else {
+    team.value = 25; spend.value = 40000; hours.value = 8; gov.value = 60;
+  }
+  updateSim();
+}
+
+function updateSim() {
+  const team = Number(document.getElementById('rng-team').value);
+  const spend = Number(document.getElementById('rng-spend').value);
+  const hours = Number(document.getElementById('rng-hours').value);
+  const gov = Number(document.getElementById('rng-gov').value);
+
+  document.getElementById('val-team').textContent = team;
+  document.getElementById('val-spend').textContent = '$' + spend.toLocaleString('en-US');
+  document.getElementById('val-hours').textContent = hours + ' h';
+  document.getElementById('val-gov').textContent = gov <= 30 ? `Inicial (${gov}%)` : gov <= 70 ? `Media (${gov}%)` : `Madura (${gov}%)`;
+
+  // Estimated optimization rate scales with governance clarity and spend
+  const optRate = Math.min(0.32, Math.max(0.12, 0.10 + (gov / 100) * 0.14 + (spend > 100000 ? 0.04 : 0.01)));
+  const annualSavings = Math.round(spend * 12 * optRate);
+
+  // Freed hours assuming ~40% capture of repetitive/search time across 48 productive weeks
+  const freedHours = Math.round(team * hours * 48 * 0.40);
+  const fte = (freedHours / 1920).toFixed(1);
+
+  const riskReduction = Math.round(18 + (gov / 100) * 26);
+  const readinessScore = Math.min(96, Math.round(35 + (gov * 0.45) + Math.min(16, team * 0.15)));
+
+  let tier = 'Gobierno en consolidación';
+  if (readinessScore >= 80) tier = 'Alta preparación para escalar';
+  else if (readinessScore < 60) tier = 'Base en estructuración';
+
+  document.getElementById('out-savings').textContent = '$' + annualSavings.toLocaleString('en-US');
+  document.getElementById('out-savings-pct').textContent = `${Math.round(optRate * 100)}% optimización OPEX anual`;
+  document.getElementById('out-hours').textContent = freedHours.toLocaleString('en-US') + ' h/año';
+  document.getElementById('out-fte').textContent = `~${fte} FTE equivalentes`;
+  document.getElementById('out-risk').textContent = `-${riskReduction}%`;
+  document.getElementById('out-score').textContent = `${readinessScore} / 100`;
+  document.getElementById('out-tier').textContent = tier;
+  document.getElementById('out-bar-pct').textContent = readinessScore + '%';
+  document.getElementById('out-bar-fill').style.width = readinessScore + '%';
+}
+updateSim();
+
+// Certifications Filter
+function filterCerts(cat, el) {
+  document.querySelectorAll('#cert-tabs .light-tab').forEach(b => b.classList.remove('active'));
+  if (el) el.classList.add('active');
+  document.querySelectorAll('#certs-grid .cert-item').forEach(item => {
+    item.classList.toggle('hidden', cat !== 'all' && item.dataset.ccat !== cat);
+  });
+}
+
+// Reveal on Scroll
+const obs = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('visible');
+      obs.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.08 });
+document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+
+// Close mobile menu when clicking a link
+document.querySelectorAll('#nav nav a').forEach(a => {
+  a.addEventListener('click', () => document.getElementById('nav').classList.remove('open'));
+});
+</script>
+</body>
+</html>
+
+```
